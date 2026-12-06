@@ -6,7 +6,6 @@ import { useSession, signOut } from "next-auth/react";
 
 export default function Header() {
   const { data: session, status } = useSession();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
 
@@ -44,9 +43,10 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Desktop Navigation and Right Side Items - Right Aligned */}
-          <div className="hidden md:flex items-center gap-8">
-            <nav className="flex items-center gap-8">
+          {/* Navigation and account - Right Aligned. On mobile only the account
+              control shows here; BottomNav covers Home, Shop, Cart and Orders. */}
+          <div className="flex items-center gap-8">
+            <nav className="hidden md:flex items-center gap-8">
               <Link href="/" className="flex items-center text-sage-darkest hover:text-berry-purple transition-colors font-medium uppercase text-sm tracking-wider">
                 Home
               </Link>
@@ -62,7 +62,7 @@ export default function Header() {
             
             {/* Cart and User Menu */}
             <div className="flex items-center gap-8">
-            <Link href="/cart" className="relative -mx-2.5 flex items-center justify-center text-sage-darkest hover:text-berry-purple transition-colors">
+            <Link href="/cart" className="relative -mx-2.5 hidden md:flex items-center justify-center text-sage-darkest hover:text-berry-purple transition-colors">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
@@ -134,83 +134,7 @@ export default function Header() {
             )}
             </div>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-sage-darkest hover:text-berry-purple transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
         </div>
-
-        {/* Mobile Menu Dropdown */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-sage-dark/20 animate-fade-in">
-            <nav className="flex flex-col gap-1">
-              <Link 
-                href="/" 
-                className="text-sage-darkest hover:text-berry-purple transition-colors font-medium py-3 px-2 uppercase text-sm tracking-wider hover:bg-sage-light"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Home
-              </Link>
-              <Link 
-                href="/products" 
-                className="text-sage-darkest hover:text-berry-purple transition-colors font-medium py-3 px-2 uppercase text-sm tracking-wider hover:bg-sage-light"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Shop All Products
-              </Link>
-              {session ? (
-                <>
-                  <Link 
-                    href="/orders" 
-                    className="text-sage-darkest hover:text-berry-purple transition-colors font-medium py-3 px-2 uppercase text-sm tracking-wider hover:bg-sage-light"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    My Orders
-                  </Link>
-                  {isAdmin && (
-                    <Link 
-                      href="/admin" 
-                      className="text-berry-purple hover:text-berry-dark transition-colors font-medium py-3 px-2 uppercase text-sm tracking-wider hover:bg-sage-light"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Admin Dashboard
-                    </Link>
-                  )}
-                  <button
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      signOut({ callbackUrl: "/" });
-                    }}
-                    className="text-left text-red-600 font-medium py-3 px-2 uppercase text-sm tracking-wider hover:bg-sage-light"
-                  >
-                    Sign Out
-                  </button>
-                </>
-              ) : (
-                <Link 
-                  href="/login" 
-                  className="text-sage-darkest hover:text-berry-purple transition-colors font-medium py-3 px-2 uppercase text-sm tracking-wider hover:bg-sage-light"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Sign In
-                </Link>
-              )}
-            </nav>
-          </div>
-        )}
       </div>
     </header>
   );
