@@ -235,7 +235,7 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <Logo size="md" showText={true} />
             <p className="text-charcoal-light text-sm text-center md:text-right font-display">
-              © 2024 Wild Silk Soap Co. All rights reserved. Made with love.
+              © {new Date().getFullYear()} Wild Silk Soap Co. All rights reserved. Made with love.
             </p>
           </div>
         </div>
