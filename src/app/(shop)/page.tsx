@@ -38,7 +38,7 @@ export default function HomePage() {
       <section className="relative bg-sage-lighter overflow-hidden border-b border-sage-dark/20">
         <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-28 lg:py-36">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="flex justify-start md:justify-center items-center w-full mb-8 animate-slide-up">
+            <div className="flex justify-center items-center w-full mb-8 animate-slide-up">
               <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex-shrink-0">
                 <Image
                   src="/logo.png"
